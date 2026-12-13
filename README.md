@@ -14,8 +14,12 @@ experiment in the paper.
 
 ## 1. Quick start
 
+Works on **Ubuntu 22.04 or later** (CI runs on 24.04) and Debian 12 or later, which ship
+OpenSSL 3. Ubuntu 20.04 and older ship OpenSSL 1.1.1 and will not compile this code; see
+"Older systems" below.
+
 ```sh
-# Ubuntu / Debian
+# Ubuntu 22.04+ / Debian 12+
 sudo apt-get install -y build-essential libssl-dev python3 python3-cryptography
 
 git clone <repository URL>
@@ -27,9 +31,20 @@ make check    # runs every test; the last line should be "... ALL MATCH"
 On macOS (Homebrew): `brew install openssl@3 && pip3 install cryptography`, then build with
 
 ```sh
-make CFLAGS="-O2 -std=c11 -I$(brew --prefix openssl@3)/include" \
+make CFLAGS="-O2 -std=c11 -D_POSIX_C_SOURCE=200809L -I$(brew --prefix openssl@3)/include" \
      LDLIBS="-L$(brew --prefix openssl@3)/lib -lcrypto"
 ```
+
+Older systems (e.g. Ubuntu 20.04): install OpenSSL 3 separately (for example from source
+with `./Configure --prefix=/opt/openssl3 && make && sudo make install`), then build with
+
+```sh
+make CFLAGS="-O2 -std=c11 -D_POSIX_C_SOURCE=200809L -I/opt/openssl3/include" \
+     LDLIBS="-L/opt/openssl3/lib64 -Wl,-rpath,/opt/openssl3/lib64 -lcrypto"
+```
+
+(use `lib` instead of `lib64` if that is where the library was installed). The Python
+cross-check also needs `pip3 install cryptography` if the system package is too old.
 
 ## 2. Requirements
 
