@@ -1,0 +1,10 @@
+Pi_G (Inscrypt'23)   round-trip, bit-flip (every byte of L and R) and length tests: passed
+Pi_AE                round-trip, bit-flip (every byte of L and R) and length tests: passed
+Pi_RO                round-trip, bit-flip (every byte of L and R) and length tests: passed
+Pi_G (Inscrypt'23)   2000 iterations: random accepted 0, wrong length accepted 0, corrupted -> other message 0
+Pi_AE                2000 iterations: random accepted 0, wrong length accepted 0, corrupted -> other message 0
+Pi_RO                2000 iterations: random accepted 0, wrong length accepted 0, corrupted -> other message 0
+Attack (Prop. 1), |m| = 64 B, 200 trials per message
+  Pi_G (Inscrypt'23)   m0 -> m*:   200   m1 -> m*:     0   same*: 0/0   advantage 1.000
+  Pi_AE                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000
+  Pi_RO                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000

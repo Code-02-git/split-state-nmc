@@ -1,8 +1,0 @@
-Pi_G (Inscrypt'23)   round-trip, bit-flip and length tests: passed
-Pi_AE                round-trip, bit-flip and length tests: passed
-Pi_RO                round-trip, bit-flip and length tests: passed
-Attack (Prop. 1): f_L(L)=g(psi(L,m0)), f_R(R)=psi(g(R),m*), D(y)=[y=m*]; 200 trials/message
-  Pi_G (Inscrypt'23)   m0 -> m*:   200   m1 -> m*:     0   advantage 1.000
-  Pi_AE                m0 -> m*:     0   m1 -> m*:     0   advantage 0.000
-  Pi_RO                m0 -> m*:     0   m1 -> m*:     0   advantage 0.000
-built with: gcc -g -O1 -fsanitize=address,undefined; no sanitizer reports

@@ -10,6 +10,8 @@
 static size_t g_rlen(size_t n) { return n + NMC_TAU_BYTES + NMC_TAU_BYTES; }
 
 void nmc_g_right(const uint8_t L[NMC_G_LEFT], const uint8_t *m, size_t n, uint8_t *R) {
+    /* the cascade on an empty c would output its key, so PI_G needs n >= 1 */
+    if (n == 0 || n > NMC_MAX_MSG) nmc_die("PI_G needs 1 <= n <= NMC_MAX_MSG");
     const uint8_t *r = L, *k0 = L + NMC_TAU_BYTES;
     uint8_t *prg = nmc_xmalloc(n + 16), *x = nmc_xmalloc(n), h[32];
     nmc_shake("PRG", k0, NMC_G_SEED, NULL, 0, prg, n + 16);
@@ -27,7 +29,7 @@ static void g_enc(const uint8_t *m, size_t n, uint8_t *L, uint8_t *R) {
     nmc_g_right(L, m, n, R);
 }
 static int g_dec(const uint8_t *L, size_t Ll, const uint8_t *R, size_t Rl, size_t n, uint8_t *m) {
-    if (Ll != NMC_G_LEFT || Rl != g_rlen(n)) return 0;
+    if (n == 0 || n > NMC_MAX_MSG || Ll != NMC_G_LEFT || Rl != g_rlen(n)) return 0;
     const uint8_t *r = L, *k0 = L + NMC_TAU_BYTES, *c = R, *tag = R + n, *h1 = tag + NMC_TAU_BYTES;
     uint8_t h[32], t[16], *prg = nmc_xmalloc(n + 16);
     int ok = 0;

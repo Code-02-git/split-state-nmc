@@ -24,13 +24,14 @@ static void ae_psi(const uint8_t *L, const uint8_t *m, size_t n, uint8_t *R) {
     nmc_ae_right(L, s, m, n, R);
 }
 static void ae_enc(const uint8_t *m, size_t n, uint8_t *L, uint8_t *R) {
+    if (n > NMC_MAX_MSG) nmc_die("message too long");
     nmc_rand(L, NMC_AE_LEFT);
     ae_psi(L, m, n, R);
 }
 static int ae_dec(const uint8_t *L, size_t Ll, const uint8_t *R, size_t Rl, size_t n, uint8_t *m) {
     uint8_t h[32], keys[32], t[16];
     int ok = 0;
-    if (Ll != NMC_AE_LEFT || Rl != ae_rlen(n)) return 0;
+    if (n > NMC_MAX_MSG || Ll != NMC_AE_LEFT || Rl != ae_rlen(n)) return 0;
     const uint8_t *k = L, *rho = L + NMC_AE_KEY, *sig = R, *e = R + NMC_TAU_BYTES, *tag = e + n,
                   *hh = tag + NMC_TAU_BYTES;
     nmc_sha256("hz", rho, NMC_TAU_BYTES, k, NMC_AE_KEY, NULL, 0, NULL, 0, h);

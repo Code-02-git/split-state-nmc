@@ -7,3 +7,5 @@ nmc_kat
 example
 __pycache__/
 out/
+kat.log
+nmc_fuzz

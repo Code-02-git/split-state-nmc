@@ -21,12 +21,13 @@ static void ro_psi(const uint8_t *L, const uint8_t *m, size_t n, uint8_t *R) {
     nmc_ro_right(L, s, m, n, R);
 }
 static void ro_enc(const uint8_t *m, size_t n, uint8_t *L, uint8_t *R) {
+    if (n > NMC_MAX_MSG) nmc_die("message too long");
     nmc_rand(L, NMC_RO_KEY);
     ro_psi(L, m, n, R);
 }
 static int ro_dec(const uint8_t *L, size_t Ll, const uint8_t *R, size_t Rl, size_t n, uint8_t *m) {
     uint8_t t[32];
-    if (Ll != NMC_RO_KEY || Rl != ro_rlen(n)) return 0;
+    if (n > NMC_MAX_MSG || Ll != NMC_RO_KEY || Rl != ro_rlen(n)) return 0;
     const uint8_t *sig = R, *c = R + NMC_TAU_BYTES, *tag = c + n;
     nmc_sha256("H", L, NMC_RO_KEY, sig, NMC_TAU_BYTES, c, n, NULL, 0, t);
     if (!nmc_ct_eq(t, tag, NMC_TAU_BYTES)) return 0;

@@ -3,7 +3,7 @@
 #define NMC_PRIM_H
 #include <stddef.h>
 #include <stdint.h>
-void nmc_die(const char *s);
+_Noreturn void nmc_die(const char *s);
 void *nmc_xmalloc(size_t n);
 void nmc_rand(uint8_t *p, size_t n);
 /* SHA-256(lbl || a || b || c || d) */

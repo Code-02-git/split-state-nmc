@@ -12,7 +12,9 @@ int main(void) {
         const nmc_scheme *S = SCHEMES[s];
         int fails = 0;
         for (size_t i = 0; i < sizeof sizes / sizeof *sizes; i++) {
-            size_t n = sizes[i], Rl = S->right_len(n);
+            size_t n = sizes[i], Rl;
+            if (n == 0 && S == &NMC_PI_G) continue;   /* PI_G is defined for n >= 1 only */
+            Rl = S->right_len(n);
             uint8_t *m = nmc_xmalloc(n), *m2 = nmc_xmalloc(n), *L = nmc_xmalloc(S->left_len), *R = nmc_xmalloc(Rl);
             nmc_rand(m, n);
             S->enc(m, n, L, R);

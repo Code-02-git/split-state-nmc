@@ -18,13 +18,16 @@ Supplementary code for the submission "Revisiting AE-Based Split-State Non-Malle
     tools/nmc_attack.c   tampering attack of Proposition 1
     tools/nmc_bench.c    median encode/decode time
     tools/nmc_kat.c      fixed-coin encoder for cross-checking
+    tools/nmc_fuzz.c     robustness: random, wrong-length and corrupted codewords
     tools/example.c      minimal usage example
+    legacy/              single-file version used for the C timings in the paper
+    results/             raw outputs behind the paper's tables
     python/              Python reference (schemes.py), experiments, lower-bound
                          experiment, and byte-for-byte cross-check against C
 
 ## Build and run (Linux, OpenSSL 3 development headers)
     make            # libnmc.a and the tools, -Wall -Wextra -Werror
-    make check      # tests, attack (5000 trials), example, C-vs-Python cross-check
+    make check      # tests, fuzzing, attack (5000 trials), example, C-vs-Python cross-check
     make asan       # rebuild with AddressSanitizer + UBSan and run tests
     make bench      # timing
     python3 python/experiments.py out 5000     # Python experiments (Tables in Sect. 8)
@@ -32,6 +35,19 @@ Supplementary code for the submission "Revisiting AE-Based Split-State Non-Malle
 
 Expected `make check` output: all tests passed; attack advantage 1.000 against Pi_G and
 0.000 against Pi_AE and Pi_RO; "60 trials x 3 codes: ALL MATCH".
+
+## Where the paper's numbers come from
+    Attack and lower-bound tables   results/results.json, results/entropy_attack.json
+                                    (python/experiments.py, python/entropy_attack.py)
+    C timings and C attack counts   results/c_singlefile_run/ (legacy/nmc_singlefile.c:
+                                    gcc -O2 -o nmc legacy/nmc_singlefile.c -lcrypto)
+    Cross-check and checks          results/check_output.txt (this library)
+The library in src/ is a modular refactoring of legacy/nmc_singlefile.c and produces
+byte-identical codewords (checked by python/kat_crosscheck.py).
+
+## Notes
+Pi_G is defined for non-empty messages only (its MAC on an empty ciphertext would
+output its key). Messages are limited to NMC_MAX_MSG = 1 MiB.
 
 Research code: secret comparisons are constant time, but the code is not hardened
 against side channels or fault injection. Pi_G is insecure and included only to

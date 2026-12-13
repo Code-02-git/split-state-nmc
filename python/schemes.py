@@ -80,6 +80,8 @@ class ConfNMC:
     T = TAU // 8                            # |tag| = tau
 
     def __init__(self, mlen):
+        if mlen < 1:   # the cascade on an empty ciphertext would output its key
+            raise ValueError("Pi_G needs a non-empty message")
         self.mlen = mlen
 
     def prg(self, sk):

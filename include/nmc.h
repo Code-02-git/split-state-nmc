@@ -3,7 +3,7 @@
  *   PI_RO : random-oracle code,   L = k (32 B),        R = sigma || c || t
  *   PI_AE : revised AE-based code, L = k (65 B) || rho, R = sigma || e || t || h
  *   PI_G  : earlier AE-based code (Inscrypt 2023), included only to demonstrate
- *           the tampering attack; it is NOT non-malleable.
+ *           the tampering attack; it is NOT non-malleable. PI_G needs n >= 1.
  * All functions use OpenSSL 3 (libcrypto). Research code, not side-channel hardened.
  */
 #ifndef NMC_H
@@ -18,7 +18,7 @@
 #define NMC_AE_HASH 32     /* l_h = 2 tau */
 #define NMC_G_SEED 77      /* |k0| = 2 lambda = 610 bits, rounded up */
 #define NMC_G_LEFT (NMC_TAU_BYTES + NMC_G_SEED)
-#define NMC_MAX_MSG (1u << 20)
+#define NMC_MAX_MSG (1u << 20)   /* longest supported message: 1 MiB */
 
 typedef struct {
     const char *name;

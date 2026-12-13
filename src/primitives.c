@@ -8,7 +8,7 @@
 #include <string.h>
 #include "../include/nmc.h"
 
-void nmc_die(const char *s) { fprintf(stderr, "nmc error: %s\n", s); exit(1); }
+_Noreturn void nmc_die(const char *s) { fprintf(stderr, "nmc error: %s\n", s); exit(1); }
 void *nmc_xmalloc(size_t n) { void *p = malloc(n ? n : 1); if (!p) nmc_die("out of memory"); return p; }
 void nmc_rand(uint8_t *p, size_t n) { if (n && RAND_bytes(p, (int)n) != 1) nmc_die("RAND_bytes"); }
 int nmc_ct_eq(const void *a, const void *b, size_t n) { return CRYPTO_memcmp(a, b, n) == 0; }

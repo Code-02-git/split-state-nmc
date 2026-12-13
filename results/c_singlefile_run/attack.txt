@@ -1,4 +1,0 @@
-Attack (Prop. 1): f_L(L)=g(psi(L,m0)), f_R(R)=psi(g(R),m*), D(y)=[y=m*]; 5000 trials/message
-  Pi_G (Inscrypt'23)   m0 -> m*:  5000   m1 -> m*:     0   advantage 1.000
-  Pi_AE                m0 -> m*:     0   m1 -> m*:     0   advantage 0.000
-  Pi_RO                m0 -> m*:     0   m1 -> m*:     0   advantage 0.000

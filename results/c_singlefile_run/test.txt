@@ -1,3 +1,0 @@
-Pi_G (Inscrypt'23)   round-trip, bit-flip and length tests: passed
-Pi_AE                round-trip, bit-flip and length tests: passed
-Pi_RO                round-trip, bit-flip and length tests: passed

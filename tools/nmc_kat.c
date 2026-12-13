@@ -10,7 +10,7 @@ static size_t unhex(const char *h, uint8_t *o, size_t cap) {
     size_t len = strlen(h), n = len / 2;
     if (len % 2 || n > cap) nmc_die("hex input has odd length or is too long");
     for (size_t i = 0; i < n; i++) {
-        unsigned v;
+        unsigned v = 0;
         if (!strchr("0123456789abcdefABCDEF", h[2 * i]) || !strchr("0123456789abcdefABCDEF", h[2 * i + 1]) ||
             sscanf(h + 2 * i, "%2x", &v) != 1)
             nmc_die("bad hex digit");

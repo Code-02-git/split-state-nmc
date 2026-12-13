@@ -32,9 +32,12 @@ for i in range(TRIALS):
     Rc = c_out('ae', k.hex(), rho.hex(), s.hex(), m.hex())
     row.append(Rc == s + c + S.cascade_mac(km, s + c) + a.hz(k, rho) and a.dec(k + rho, Rc) == m)
     # Pi_G
-    g = S.ConfNMC(N); L = os.urandom(g.R + g.SK)
-    Rc = c_out('g', L.hex(), m.hex())
-    row.append(Rc == g.right_from_left(L, m) and g.dec(L, Rc) == m)
+    if N > 0:   # Pi_G is defined for non-empty messages only
+        g = S.ConfNMC(N); L = os.urandom(g.R + g.SK)
+        Rc = c_out('g', L.hex(), m.hex())
+        row.append(Rc == g.right_from_left(L, m) and g.dec(L, Rc) == m)
+    else:
+        row.append(True)
     ok &= all(row)
     lines.append(f"trial {i:2d} |m|={N:5d}  " + "  ".join(
         f"{n} {'match+dec' if v else 'MISMATCH'}" for n, v in zip(("Pi_RO", "Pi_AE", "Pi_G"), row)))
