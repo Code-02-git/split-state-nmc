@@ -21,6 +21,7 @@ void nmc_g_right(const uint8_t L[NMC_G_LEFT], const uint8_t *m, size_t n, uint8_
     nmc_sha256("hz", r, NMC_TAU_BYTES, k0, NMC_G_SEED, NULL, 0, NULL, 0, h);
     memcpy(R + n + NMC_TAU_BYTES, h, NMC_TAU_BYTES);
     nmc_wipe(prg, n + 16);
+    nmc_wipe(x, n);
     free(prg);
     free(x);
 }

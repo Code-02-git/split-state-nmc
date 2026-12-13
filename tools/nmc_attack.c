@@ -10,6 +10,7 @@ int main(int argc, char **argv) {
     int T = argc > 1 ? atoi(argv[1]) : 5000;
     const size_t n = 64;
     uint8_t m0[64], m1[64], ms[64], y[64];
+    int bad = 0;
     if (T <= 0) nmc_die("trial count must be positive");
     memset(m0, 0x00, n); memset(m1, 0xff, n); memset(ms, 0x42, n);
     printf("Attack (Prop. 1), |m| = 64 B, %d trials per message\n", T);
@@ -32,6 +33,10 @@ int main(int argc, char **argv) {
         printf("  %-20s m0 -> m*: %5d   m1 -> m*: %5d   same*: %d/%d   advantage %.3f\n", S->name, hit[0],
                hit[1], same[0], same[1], (hit[0] - hit[1]) / (double)T);
         free(L); free(R); free(Lp); free(Rp); free(Rt); free(Ls);
+        /* expected: PI_G broken with advantage 1, PI_AE / PI_RO never hit */
+        if (S == &NMC_PI_G ? (hit[0] != T || hit[1] != 0) : (hit[0] || hit[1])) {
+            printf("  UNEXPECTED attack outcome for %s\n", S->name); bad = 1;
+        }
     }
-    return 0;
+    return bad;
 }

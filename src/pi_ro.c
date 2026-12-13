@@ -9,6 +9,7 @@ static size_t ro_rlen(size_t n) { return NMC_TAU_BYTES + n + NMC_TAU_BYTES; }
 void nmc_ro_right(const uint8_t k[NMC_RO_KEY], const uint8_t sigma[NMC_TAU_BYTES],
                   const uint8_t *m, size_t n, uint8_t *R) {
     uint8_t *c = R + NMC_TAU_BYTES, t[32];
+    if (n > NMC_MAX_MSG) nmc_die("message too long");
     memcpy(R, sigma, NMC_TAU_BYTES);
     nmc_shake("G", k, NMC_RO_KEY, sigma, NMC_TAU_BYTES, c, n);
     for (size_t i = 0; i < n; i++) c[i] ^= m[i];

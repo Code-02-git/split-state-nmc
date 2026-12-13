@@ -17,17 +17,21 @@ def c_out(*args):
 
 
 ok, lines = True, []
-for i in range(TRIALS):
-    N = SIZES[i % len(SIZES)]
+EDGE = [(b"\xff" * 16, 64), (b"\xff" * 15 + b"\xfe", 100), (b"\x00" * 16, 33)]  # CTR wrap-around etc.
+for i in range(TRIALS + len(EDGE)):
+    edge = i >= TRIALS
+    N = EDGE[i - TRIALS][1] if edge else SIZES[i % len(SIZES)]
     m = os.urandom(N)
     row = []
     # Pi_RO
-    r = S.RomNMC(N); k = os.urandom(r.K); s = os.urandom(r.SIG)
+    r = S.RomNMC(N); k = os.urandom(r.K); s = EDGE[i - TRIALS][0] if edge else os.urandom(r.SIG)
     c = bytes(a ^ b for a, b in zip(m, r.G(k, s)))
     Rc = c_out('ro', k.hex(), s.hex(), m.hex())
     row.append(Rc == s + c + r.Hh(k, s, c) and r.dec(k, Rc) == m)
     # Pi_AE
-    a = S.RepNMC(N); k = os.urandom(a.K); rho = os.urandom(a.RHO); s = os.urandom(a.SIG)
+    a = S.RepNMC(N); k = os.urandom(a.K); rho = os.urandom(a.RHO)
+    s = EDGE[i - TRIALS][0] if edge else os.urandom(a.SIG)
+    if edge and N == 33: k = bytes(a.K)   # all-zero key
     ke, km = a.kdf(k, s); c = S.ctr(ke, s, m)
     Rc = c_out('ae', k.hex(), rho.hex(), s.hex(), m.hex())
     row.append(Rc == s + c + S.cascade_mac(km, s + c) + a.hz(k, rho) and a.dec(k + rho, Rc) == m)
@@ -42,5 +46,5 @@ for i in range(TRIALS):
     lines.append(f"trial {i:2d} |m|={N:5d}  " + "  ".join(
         f"{n} {'match+dec' if v else 'MISMATCH'}" for n, v in zip(("Pi_RO", "Pi_AE", "Pi_G"), row)))
 print("\n".join(lines))
-print(f"{TRIALS} trials x 3 codes: " + ("ALL MATCH" if ok else "MISMATCH FOUND"))
+print(f"{TRIALS} trials + {len(EDGE)} edge cases x 3 codes: " + ("ALL MATCH" if ok else "MISMATCH FOUND"))
 sys.exit(0 if ok else 1)

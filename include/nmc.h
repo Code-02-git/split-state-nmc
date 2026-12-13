@@ -5,6 +5,9 @@
  *   PI_G  : earlier AE-based code (Inscrypt 2023), included only to demonstrate
  *           the tampering attack; it is NOT non-malleable. PI_G needs n >= 1.
  * All functions use OpenSSL 3 (libcrypto). Research code, not side-channel hardened.
+ * Buffers must not overlap (in particular the output m of dec must not alias L or R).
+ * Encoders abort the process (nmc_die) on internal errors or n > NMC_MAX_MSG;
+ * decoders never abort on malformed input: they return 0 (bottom).
  */
 #ifndef NMC_H
 #define NMC_H

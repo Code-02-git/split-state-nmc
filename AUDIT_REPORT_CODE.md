@@ -39,4 +39,30 @@ Pi_RO / Pi_AE 0.0) and the C/Python byte-for-byte agreement are unchanged.
 - **Anonymity:** no names, e-mails, usernames or home paths in sources,
   results or git metadata (commit author "Anonymous").
 
+## Second pass (manual line-by-line review)
+
+| # | Severity | Finding | Fix |
+|---|----------|---------|-----|
+| 9 | Low | `nmc_attack` always exited 0, so a regression (e.g. Pi_AE becoming attackable) would not fail `make check`. | Exits non-zero unless Pi_G gives 5000/0 hits and Pi_AE / Pi_RO give 0/0. |
+| 10 | Low | Fuzzer counted a corrupted codeword only if it decoded to a *different* message; it also drew both wrong lengths from one random byte (256 combinations). | Any acceptance of a corrupted codeword now counts as a failure; lengths drawn independently from 16-bit values. |
+| 11 | Low | Public deterministic encoders `nmc_ro_right` / `nmc_ae_right` lacked the `NMC_MAX_MSG` check that `enc` has. | Check added. |
+| 12 | Info | Masked plaintext buffer in `nmc_g_right` freed without wiping. | `nmc_wipe` before `free`. |
+| 13 | Info | API contract (no buffer aliasing; encoders abort, decoders return bottom) was undocumented. | Documented in `nmc.h`. |
+| 14 | Info | `make asan` left sanitizer-built binaries, which a later `make` would treat as up to date. | `make asan` cleans up after itself. |
+| 15 | Info | KAT never exercised CTR counter wrap-around or an all-zero key. | Three fixed edge cases added (sigma = ff..ff, ff..fe, 00..00; zero key); a separate check confirmed the 128-bit big-endian counter wraps identically to a manual ECB computation. |
+
+Verified correct on review: domain-separated hashing with fixed-length fields
+(injective concatenation), decoders check lengths before any arithmetic (no
+overflow), tags and fingerprints compared in constant time, plaintext written
+only after both checks pass, key material wiped, every OpenSSL return value
+checked, CTR initial block = sigma as in the paper, cascade input `sigma || e`
+always at least one block for Pi_AE.
+
+Re-run after the second pass: `make check` (tests, fuzz 20,000, attack 5,000,
+example, KAT 60 + 3 edge cases: ALL MATCH), `make asan`, Valgrind on all four
+tools, gcc `-fanalyzer`, `clang --analyze`, gcc `-Wpedantic -Wconversion
+-Wshadow -Wcast-qual` and a clang build: all clean. `python/experiments.py`
+re-run reproduces the paper's figures (attack advantage 1.0 / 0.0 / 0.0;
+Pi_RO 6.4x faster than Pi_G in Python at 4 KiB and 64 KiB).
+
 Outputs: `results/check_output.txt`, `results/sanitizers_output.txt`.

@@ -1,10 +1,34 @@
+make clean && make CFLAGS="-g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined" LDLIBS="-lcrypto -fsanitize=address,undefined" all
+make[1]: Entering directory '/tmp/a'
+rm -f src/primitives.o src/pi_ro.o src/pi_ae.o src/pi_g.o libnmc.a nmc_test nmc_attack nmc_bench nmc_kat nmc_fuzz example kat.log
+make[1]: Leaving directory '/tmp/a'
+make[1]: Entering directory '/tmp/a'
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -c -o src/primitives.o src/primitives.c
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -c -o src/pi_ro.o src/pi_ro.c
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -c -o src/pi_ae.o src/pi_ae.c
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -c -o src/pi_g.o src/pi_g.c
+ar rcs libnmc.a src/primitives.o src/pi_ro.o src/pi_ae.o src/pi_g.o
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o nmc_test tools/nmc_test.c libnmc.a -lcrypto -fsanitize=address,undefined
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o nmc_attack tools/nmc_attack.c libnmc.a -lcrypto -fsanitize=address,undefined
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o nmc_bench tools/nmc_bench.c libnmc.a -lcrypto -fsanitize=address,undefined
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o nmc_kat tools/nmc_kat.c libnmc.a -lcrypto -fsanitize=address,undefined
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o nmc_fuzz tools/nmc_fuzz.c libnmc.a -lcrypto -fsanitize=address,undefined
+cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o example tools/example.c libnmc.a -lcrypto -fsanitize=address,undefined
+make[1]: Leaving directory '/tmp/a'
+./nmc_test && ./nmc_fuzz 2000 && ./nmc_attack 200 && ./example
 Pi_G (Inscrypt'23)   round-trip, bit-flip (every byte of L and R) and length tests: passed
 Pi_AE                round-trip, bit-flip (every byte of L and R) and length tests: passed
 Pi_RO                round-trip, bit-flip (every byte of L and R) and length tests: passed
-Pi_G (Inscrypt'23)   2000 iterations: random accepted 0, wrong length accepted 0, corrupted -> other message 0
-Pi_AE                2000 iterations: random accepted 0, wrong length accepted 0, corrupted -> other message 0
-Pi_RO                2000 iterations: random accepted 0, wrong length accepted 0, corrupted -> other message 0
+Pi_G (Inscrypt'23)   2000 iterations: random accepted 0, wrong length accepted 0, corrupted accepted 0
+Pi_AE                2000 iterations: random accepted 0, wrong length accepted 0, corrupted accepted 0
+Pi_RO                2000 iterations: random accepted 0, wrong length accepted 0, corrupted accepted 0
 Attack (Prop. 1), |m| = 64 B, 200 trials per message
   Pi_G (Inscrypt'23)   m0 -> m*:   200   m1 -> m*:     0   same*: 0/0   advantage 1.000
   Pi_AE                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000
   Pi_RO                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000
+decode: ok, match: yes
+after tampering: rejected (bottom)
+make clean
+make[1]: Entering directory '/tmp/a'
+rm -f src/primitives.o src/pi_ro.o src/pi_ae.o src/pi_g.o libnmc.a nmc_test nmc_attack nmc_bench nmc_kat nmc_fuzz example kat.log
+make[1]: Leaving directory '/tmp/a'

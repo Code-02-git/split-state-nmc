@@ -34,7 +34,7 @@ Supplementary code for the submission "Revisiting AE-Based Split-State Non-Malle
     python3 python/entropy_attack.py out.json  # 2^-s lower-bound experiment
 
 Expected `make check` output: all tests passed; attack advantage 1.000 against Pi_G and
-0.000 against Pi_AE and Pi_RO; "60 trials x 3 codes: ALL MATCH".
+0.000 against Pi_AE and Pi_RO (`nmc_attack` exits non-zero otherwise); "60 trials + 3 edge cases x 3 codes: ALL MATCH".
 
 ## Where the paper's numbers come from
     Attack and lower-bound tables   results/results.json, results/entropy_attack.json

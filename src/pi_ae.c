@@ -11,6 +11,7 @@ void nmc_ae_right(const uint8_t L[NMC_AE_LEFT], const uint8_t sigma[NMC_TAU_BYTE
                   const uint8_t *m, size_t n, uint8_t *R) {
     const uint8_t *k = L, *rho = L + NMC_AE_KEY;
     uint8_t keys[32], *e = R + NMC_TAU_BYTES;
+    if (n > NMC_MAX_MSG) nmc_die("message too long");
     memcpy(R, sigma, NMC_TAU_BYTES);
     nmc_shake("KDF", k, NMC_AE_KEY, sigma, NMC_TAU_BYTES, keys, 32);
     nmc_aes(1, 1, keys, sigma, m, n, e);
