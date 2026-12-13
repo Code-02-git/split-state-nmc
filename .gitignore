@@ -1,0 +1,9 @@
+*.o
+*.a
+nmc_test
+nmc_attack
+nmc_bench
+nmc_kat
+example
+__pycache__/
+out/
