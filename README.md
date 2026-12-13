@@ -1,7 +1,7 @@
 # Split-state non-malleable codes: reference implementation
 
 Code accompanying the paper *"Revisiting AE-Based Split-State Non-Malleable Codes"*.
-It implements three split-state codes in C (OpenSSL 3) and Python, and reproduces every 
+It implements three split-state codes in C (OpenSSL) and Python, and reproduces every 
 experiment in the paper.
 
 | Code | Left half L | Right half R | Overhead (tau = 128) | Status |
@@ -14,12 +14,12 @@ experiment in the paper.
 
 ## 1. Quick start
 
-Works on **Ubuntu 22.04 or later** (CI runs on 24.04) and Debian 12 or later, which ship
-OpenSSL 3. Ubuntu 20.04 and older ship OpenSSL 1.1.1 and will not compile this code; see
-"Older systems" below.
+Works on **Ubuntu 20.04, 22.04 and 24.04** (and Debian 11 or later) with the packages below.
+CI runs on Ubuntu 24.04; the C code was also built and tested against OpenSSL 1.1.1
+(the version in Ubuntu 20.04). Needs Python 3.7 or later.
 
 ```sh
-# Ubuntu 22.04+ / Debian 12+
+# Ubuntu 20.04+ / Debian 11+
 sudo apt-get install -y build-essential libssl-dev python3 python3-cryptography
 
 git clone <repository URL>
@@ -35,24 +35,24 @@ make CFLAGS="-O2 -std=c11 -D_POSIX_C_SOURCE=200809L -I$(brew --prefix openssl@3)
      LDLIBS="-L$(brew --prefix openssl@3)/lib -lcrypto"
 ```
 
-Older systems (e.g. Ubuntu 20.04): install OpenSSL 3 separately (for example from source
-with `./Configure --prefix=/opt/openssl3 && make && sudo make install`), then build with
+Older systems (e.g. Ubuntu 18.04 or a custom OpenSSL): install OpenSSL 1.1.1 or 3.x
+under a prefix such as `/opt/openssl`, then build with
 
 ```sh
-make CFLAGS="-O2 -std=c11 -D_POSIX_C_SOURCE=200809L -I/opt/openssl3/include" \
-     LDLIBS="-L/opt/openssl3/lib64 -Wl,-rpath,/opt/openssl3/lib64 -lcrypto"
+make CFLAGS="-O2 -std=c11 -D_POSIX_C_SOURCE=200809L -I/opt/openssl/include" \
+     LDLIBS="-L/opt/openssl/lib -Wl,-rpath,/opt/openssl/lib -lcrypto"
 ```
 
-(use `lib` instead of `lib64` if that is where the library was installed). The Python
-cross-check also needs `pip3 install cryptography` if the system package is too old.
+(use `lib64` if that is where the library was installed), and use Python 3.7+ with
+`pip3 install cryptography`.
 
 ## 2. Requirements
 
 | Tool | Version tested | Needed for |
 |---|---|---|
 | gcc or clang, make | gcc 13.3, clang 18.1 | C library and tools |
-| OpenSSL 3 development headers (`libssl-dev`) | 3.0.13 | all C code |
-| Python 3 with `cryptography` | Python 3.13 | Python code and the C-vs-Python cross-check |
+| OpenSSL development headers (`libssl-dev`), 1.1.1 or 3.x | 3.0.13 and 1.1.1w | all C code |
+| Python 3.7+ with `cryptography` | Python 3.13 | Python code and the C-vs-Python cross-check |
 | valgrind (optional) | 3.22 | memory checks |
 
 ## 3. Make targets
@@ -140,7 +140,7 @@ Compile with `gcc app.c libnmc.a -lcrypto`. Each code is an `nmc_scheme` with `e
 
 ```
 include/nmc.h          public API
-src/primitives.c       SHA-256, SHAKE-256, AES-128 CTR/CFB, cascade MAC (OpenSSL 3 EVP)
+src/primitives.c       SHA-256, SHAKE-256, AES-128 CTR/CFB, cascade MAC (OpenSSL EVP)
 src/pi_ro.c            Pi_RO
 src/pi_ae.c            Pi_AE
 src/pi_g.c             Pi_G (right half deterministic in (L, m))

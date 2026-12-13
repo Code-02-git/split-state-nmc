@@ -24,12 +24,18 @@ try:  # CFB moved to the 'decrepit' namespace in cryptography >= 47
 except ImportError:  # pragma: no cover
     _CFB = modes.CFB
 
+try:  # cryptography < 3.1 (e.g. Ubuntu 20.04's python3-cryptography 2.8) needs a backend
+    from cryptography.hazmat.backends import default_backend as _db
+    _BE = _db()
+except ImportError:  # pragma: no cover
+    _BE = None
+
 TAU = 128  # security parameter in bits
 B = 16     # AES block size in bytes
 
 
 def aes_ecb_block(key: bytes, block: bytes) -> bytes:
-    enc = Cipher(algorithms.AES(key), modes.ECB()).encryptor()
+    enc = Cipher(algorithms.AES(key), modes.ECB(), backend=_BE).encryptor()
     return enc.update(block) + enc.finalize()
 
 
@@ -50,17 +56,17 @@ def cascade_mac(key: bytes, msg: bytes) -> bytes:
 
 
 def cfb_enc(key, iv, data):
-    e = Cipher(algorithms.AES(key), _CFB(iv)).encryptor()
+    e = Cipher(algorithms.AES(key), _CFB(iv), backend=_BE).encryptor()
     return e.update(data) + e.finalize()
 
 
 def cfb_dec(key, iv, data):
-    d = Cipher(algorithms.AES(key), _CFB(iv)).decryptor()
+    d = Cipher(algorithms.AES(key), _CFB(iv), backend=_BE).decryptor()
     return d.update(data) + d.finalize()
 
 
 def ctr(key, iv, data):
-    e = Cipher(algorithms.AES(key), modes.CTR(iv)).encryptor()
+    e = Cipher(algorithms.AES(key), modes.CTR(iv), backend=_BE).encryptor()
     return e.update(data) + e.finalize()
 
 

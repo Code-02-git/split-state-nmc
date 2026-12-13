@@ -1,4 +1,4 @@
-/* primitives.c -- SHA-256, SHAKE-256, AES-128 (CTR/CFB/ECB) via OpenSSL 3 EVP */
+/* primitives.c -- SHA-256, SHAKE-256, AES-128 (CTR/CFB/ECB) via OpenSSL EVP (1.1.1 or 3.x) */
 #include "prim.h"
 #include <openssl/crypto.h>
 #include <openssl/evp.h>
