@@ -1,0 +1,285 @@
+{
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "N_attack": 5000,
+ "mlen_bytes": 64,
+ "correctness": {
+  "Conf (InsCrypt'23)": true,
+  "Pi_AE (repaired)": true,
+  "Pi_RO": true
+ },
+ "attack": {
+  "Conf (InsCrypt'23)": {
+   "m0": {
+    "m*": 5000
+   },
+   "m1": {
+    "bot": 5000
+   },
+   "advantage": 1.0
+  },
+  "Pi_AE (repaired)": {
+   "m0": {
+    "bot": 5000
+   },
+   "m1": {
+    "bot": 5000
+   },
+   "advantage": 0.0
+  },
+  "Pi_RO": {
+   "m0": {
+    "bot": 5000
+   },
+   "m1": {
+    "bot": 5000
+   },
+   "advantage": 0.0
+  }
+ },
+ "battery": {
+  "Conf (InsCrypt'23)": {
+   "identity": {
+    "m0": {
+     "same*": 200
+    },
+    "m1": {
+     "same*": 200
+    }
+   },
+   "flip_left_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "flip_cipher_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "flip_last_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "overwrite_both": {
+    "m0": {
+     "m*": 200
+    },
+    "m1": {
+     "m*": 200
+    }
+   },
+   "overwrite_left": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   }
+  },
+  "Pi_AE (repaired)": {
+   "identity": {
+    "m0": {
+     "same*": 200
+    },
+    "m1": {
+     "same*": 200
+    }
+   },
+   "flip_left_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "flip_cipher_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "flip_last_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "overwrite_both": {
+    "m0": {
+     "m*": 200
+    },
+    "m1": {
+     "m*": 200
+    }
+   },
+   "overwrite_left": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   }
+  },
+  "Pi_RO": {
+   "identity": {
+    "m0": {
+     "same*": 200
+    },
+    "m1": {
+     "same*": 200
+    }
+   },
+   "flip_left_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "flip_cipher_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "flip_last_bit": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   },
+   "overwrite_both": {
+    "m0": {
+     "m*": 200
+    },
+    "m1": {
+     "m*": 200
+    }
+   },
+   "overwrite_left": {
+    "m0": {
+     "bot": 200
+    },
+    "m1": {
+     "bot": 200
+    }
+   }
+  }
+ },
+ "timing": {
+  "Conf (InsCrypt'23)": {
+   "16": {
+    "enc_median_us": 13.259,
+    "dec_median_us": 11.618,
+    "reps": 300,
+    "codeword_bits": 1128,
+    "overhead_bits": 1000
+   },
+   "256": {
+    "enc_median_us": 79.0335,
+    "dec_median_us": 77.9135,
+    "reps": 300,
+    "codeword_bits": 3048,
+    "overhead_bits": 1000
+   },
+   "4096": {
+    "enc_median_us": 1156.9245,
+    "dec_median_us": 1146.7,
+    "reps": 300,
+    "codeword_bits": 33768,
+    "overhead_bits": 1000
+   },
+   "65536": {
+    "enc_median_us": 18147.343,
+    "dec_median_us": 18132.045,
+    "reps": 30,
+    "codeword_bits": 525288,
+    "overhead_bits": 1000
+   }
+  },
+  "Pi_AE (repaired)": {
+   "16": {
+    "enc_median_us": 16.418,
+    "dec_median_us": 14.8245,
+    "reps": 300,
+    "codeword_bits": 1288,
+    "overhead_bits": 1160
+   },
+   "256": {
+    "enc_median_us": 71.5495,
+    "dec_median_us": 69.8875,
+    "reps": 300,
+    "codeword_bits": 3208,
+    "overhead_bits": 1160
+   },
+   "4096": {
+    "enc_median_us": 973.8545,
+    "dec_median_us": 972.21,
+    "reps": 300,
+    "codeword_bits": 33928,
+    "overhead_bits": 1160
+   },
+   "65536": {
+    "enc_median_us": 15309.466,
+    "dec_median_us": 15299.4005,
+    "reps": 30,
+    "codeword_bits": 525448,
+    "overhead_bits": 1160
+   }
+  },
+  "Pi_RO": {
+   "16": {
+    "enc_median_us": 3.7615,
+    "dec_median_us": 2.985,
+    "reps": 300,
+    "codeword_bits": 640,
+    "overhead_bits": 512
+   },
+   "256": {
+    "enc_median_us": 14.211,
+    "dec_median_us": 13.3845,
+    "reps": 300,
+    "codeword_bits": 2560,
+    "overhead_bits": 512
+   },
+   "4096": {
+    "enc_median_us": 180.983,
+    "dec_median_us": 180.693,
+    "reps": 300,
+    "codeword_bits": 33280,
+    "overhead_bits": 512
+   },
+   "65536": {
+    "enc_median_us": 2877.391,
+    "dec_median_us": 2861.297,
+    "reps": 30,
+    "codeword_bits": 524800,
+    "overhead_bits": 512
+   }
+  }
+ }
+}
