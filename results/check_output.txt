@@ -22,8 +22,8 @@ Attack (Prop. 1), |m| = 64 B, 5000 trials per message
   Pi_RO                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000
 decode: ok, match: yes
 after tampering: rejected (bottom)
-60 trials + 3 edge cases x 3 codes: ALL MATCH
-trial  0 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
+60 trials + 3 edge cases x 3 codes (183 right halves compared): ALL MATCH
+trial  0 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G skipped (n=0)
 trial  1 |m|=    1  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial  2 |m|=   15  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial  3 |m|=   16  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
@@ -33,7 +33,7 @@ trial  6 |m|=  255  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial  7 |m|=  256  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial  8 |m|= 1000  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial  9 |m|= 4096  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
-trial 10 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
+trial 10 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G skipped (n=0)
 trial 11 |m|=    1  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 12 |m|=   15  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 13 |m|=   16  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
@@ -43,7 +43,7 @@ trial 16 |m|=  255  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 17 |m|=  256  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 18 |m|= 1000  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 19 |m|= 4096  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
-trial 20 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
+trial 20 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G skipped (n=0)
 trial 21 |m|=    1  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 22 |m|=   15  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 23 |m|=   16  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
@@ -53,7 +53,7 @@ trial 26 |m|=  255  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 27 |m|=  256  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 28 |m|= 1000  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 29 |m|= 4096  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
-trial 30 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
+trial 30 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G skipped (n=0)
 trial 31 |m|=    1  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 32 |m|=   15  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 33 |m|=   16  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
@@ -63,7 +63,7 @@ trial 36 |m|=  255  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 37 |m|=  256  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 38 |m|= 1000  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 39 |m|= 4096  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
-trial 40 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
+trial 40 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G skipped (n=0)
 trial 41 |m|=    1  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 42 |m|=   15  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 43 |m|=   16  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
@@ -73,7 +73,7 @@ trial 46 |m|=  255  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 47 |m|=  256  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 48 |m|= 1000  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 49 |m|= 4096  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
-trial 50 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
+trial 50 |m|=    0  Pi_RO match+dec  Pi_AE match+dec  Pi_G skipped (n=0)
 trial 51 |m|=    1  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 52 |m|=   15  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 53 |m|=   16  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
@@ -86,4 +86,4 @@ trial 59 |m|= 4096  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 60 |m|=   64  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 61 |m|=  100  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
 trial 62 |m|=   33  Pi_RO match+dec  Pi_AE match+dec  Pi_G match+dec
-60 trials + 3 edge cases x 3 codes: ALL MATCH
+60 trials + 3 edge cases x 3 codes (183 right halves compared): ALL MATCH

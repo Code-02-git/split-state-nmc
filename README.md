@@ -66,7 +66,7 @@ Attack (Prop. 1), |m| = 64 B, 5000 trials per message
   Pi_RO                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000
 decode: ok, match: yes
 after tampering: rejected (bottom)
-60 trials + 3 edge cases x 3 codes: ALL MATCH
+60 trials + 3 edge cases x 3 codes (183 right halves compared): ALL MATCH
 ```
 
 ## 4. Running the tools one by one

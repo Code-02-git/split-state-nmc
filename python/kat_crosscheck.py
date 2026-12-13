@@ -16,7 +16,7 @@ def c_out(*args):
     return bytes.fromhex(subprocess.check_output([NMC, *args]).decode().strip())
 
 
-ok, lines = True, []
+ok, lines, checked = True, [], 0
 EDGE = [(b"\xff" * 16, 64), (b"\xff" * 15 + b"\xfe", 100), (b"\x00" * 16, 33)]  # CTR wrap-around etc.
 for i in range(TRIALS + len(EDGE)):
     edge = i >= TRIALS
@@ -41,10 +41,12 @@ for i in range(TRIALS + len(EDGE)):
         Rc = c_out('g', L.hex(), m.hex())
         row.append(Rc == g.right_from_left(L, m) and g.dec(L, Rc) == m)
     else:
-        row.append(True)
-    ok &= all(row)
+        row.append(None)   # not applicable: Pi_G skipped for n = 0
+    ok &= all(v is not False for v in row)
+    checked += sum(v is not None for v in row)
     lines.append(f"trial {i:2d} |m|={N:5d}  " + "  ".join(
-        f"{n} {'match+dec' if v else 'MISMATCH'}" for n, v in zip(("Pi_RO", "Pi_AE", "Pi_G"), row)))
+        f"{n} {'skipped (n=0)' if v is None else 'match+dec' if v else 'MISMATCH'}"
+        for n, v in zip(("Pi_RO", "Pi_AE", "Pi_G"), row)))
 print("\n".join(lines))
-print(f"{TRIALS} trials + {len(EDGE)} edge cases x 3 codes: " + ("ALL MATCH" if ok else "MISMATCH FOUND"))
+print(f"{TRIALS} trials + {len(EDGE)} edge cases x 3 codes ({checked} right halves compared): " + ("ALL MATCH" if ok else "MISMATCH FOUND"))
 sys.exit(0 if ok else 1)
