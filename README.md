@@ -14,7 +14,7 @@ experiment in the paper.
 
 ## 1. Quick start
 
-Works on **Ubuntu 20.04, 22.04 and 24.04** (and Debian 11 or later) with the packages below.
+It works on **Ubuntu 20.04, 22.04 and 24.04** (and Debian 11 or later) with the packages below.
 CI runs on Ubuntu 24.04; the C code was also built and tested against OpenSSL 1.1.1
 (the version in Ubuntu 20.04). Needs Python 3.7 or later.
 
