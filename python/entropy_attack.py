@@ -1,4 +1,4 @@
-"""Randomness-placement attack (Theorem 1): against Pi_RO with an s-bit IV,
+"""Randomness-placement attack (Theorem 3, template version): against Pi_RO with an s-bit IV,
 the attack of Proposition 1 with a guessed IV succeeds with probability ~2^-s."""
 import hashlib, os, json, sys
 

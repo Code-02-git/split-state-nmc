@@ -1,0 +1,15 @@
+trials 300 all assertions hold; min slack 0.4772727272727273
+trials 150 lemmas hold
+s=0: measured adv=1.0000  predicted ~2^-s=1.0000
+s=1: measured adv=0.4958  predicted ~2^-s=0.5000
+s=2: measured adv=0.2490  predicted ~2^-s=0.2500
+s=3: measured adv=0.1275  predicted ~2^-s=0.1250
+s=4: measured adv=0.0642  predicted ~2^-s=0.0625
+s=5: measured adv=0.0315  predicted ~2^-s=0.0312
+s=6: measured adv=0.0155  predicted ~2^-s=0.0156
+s=0 (FKM18): adv=1.0000 vs 2^-s=1.0000
+s=1 (BFRV22-style): adv=0.4979 vs 2^-s=0.5000
+s=2 (BFRV22-style): adv=0.2526 vs 2^-s=0.2500
+s=3 (BFRV22-style): adv=0.1269 vs 2^-s=0.1250
+s=4 (BFRV22-style): adv=0.0622 vs 2^-s=0.0625
+min (log(1/gamma)-tau) = -0.5849625007211614   min (log((N-1)/beta)-(n+tau)) = -2.9556058806415466

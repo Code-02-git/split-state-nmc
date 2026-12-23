@@ -256,7 +256,7 @@ static int run_tests(void) {
     return fails;
 }
 
-/* ---------- attack of Proposition 1 / Theorem 1 ---------- */
+/* ---------- attack of Proposition 1 / Theorem 3 ---------- */
 static void attack(int T) {
     const size_t N = 64;
     uint8_t m0[64], m1[64], ms[64];
