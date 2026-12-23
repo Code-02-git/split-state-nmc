@@ -100,6 +100,8 @@ class ConfNMC:
     def right_from_left(self, left, m):
         """Right half is a DETERMINISTIC function of (left, m): the root cause
         of the attack in Sec. 4 of the paper."""
+        if len(m) != self.mlen:
+            raise ValueError("message length differs from mlen")
         r, sk = left[: self.R], left[self.R:]
         r1, k = self.prg(sk)
         c = cfb_enc(k, r, bytes(a ^ b for a, b in zip(m, r1)))   # IV = r
@@ -155,6 +157,8 @@ class RepNMC:
         return hashlib.sha256(b"hz" + rho + k).digest()[: self.H]
 
     def ae_enc(self, k, m):
+        if len(m) != self.mlen:
+            raise ValueError("message length differs from mlen")
         sigma = os.urandom(self.SIG)
         ke, km = self.kdf(k, sigma)
         c = ctr(ke, sigma, m)
@@ -210,6 +214,8 @@ class RomNMC:
         return hashlib.sha256(b"H" + k + sigma + c).digest()[: self.T]
 
     def right_from_left(self, left, m):
+        if len(m) != self.mlen:   # zip() below would silently truncate
+            raise ValueError("message length differs from mlen")
         sigma = os.urandom(self.SIG)
         c = bytes(a ^ b for a, b in zip(m, self.G(left, sigma)))
         return sigma + c + self.Hh(left, sigma, c)

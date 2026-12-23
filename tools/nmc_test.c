@@ -19,8 +19,9 @@ int main(void) {
             nmc_rand(m, n);
             L[S->left_len] = R[Rl] = 0;   /* one extra byte for the over-long length test */
             S->enc(m, n, L, R);
-            S->psi(L, m, n, R);   /* a right half re-encoded under the same L must decode as well */
             if (!S->dec(L, S->left_len, R, Rl, n, m2) || memcmp(m, m2, n)) { fails++; printf("FAIL round-trip n=%zu\n", n); }
+            S->psi(L, m, n, R);   /* a right half re-encoded under the same L must decode as well */
+            if (!S->dec(L, S->left_len, R, Rl, n, m2) || memcmp(m, m2, n)) { fails++; printf("FAIL psi round-trip n=%zu\n", n); }
             for (size_t p = 0; p < Rl; p++) {            /* every byte of R */
                 R[p] ^= 1;
                 if (S->dec(L, S->left_len, R, Rl, n, m2)) { fails++; printf("FAIL flip R[%zu] n=%zu\n", p, n); }
