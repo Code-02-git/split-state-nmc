@@ -15,7 +15,7 @@ cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=ad
 cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o nmc_fuzz tools/nmc_fuzz.c libnmc.a -lcrypto -fsanitize=address,undefined
 cc -g -O1 -Wall -Wextra -Werror -std=c11 -D_POSIX_C_SOURCE=200809L -fsanitize=address,undefined -o example tools/example.c libnmc.a -lcrypto -fsanitize=address,undefined
 make[1]: Leaving directory '/tmp/a'
-./nmc_test && ./nmc_fuzz 2000 && ./nmc_attack 200 && ./example
+./nmc_test && ./nmc_fuzz 2000 && ./nmc_attack 200 && ./example && python3 python/kat_crosscheck.py ./nmc_kat 20 > kat.log && tail -1 kat.log
 Pi_G (Inscrypt'23)   round-trip, bit-flip (every byte of L and R) and length tests: passed
 Pi_AE                round-trip, bit-flip (every byte of L and R) and length tests: passed
 Pi_RO                round-trip, bit-flip (every byte of L and R) and length tests: passed
@@ -28,6 +28,7 @@ Attack (Prop. 1), |m| = 64 B, 200 trials per message
   Pi_RO                m0 -> m*:     0   m1 -> m*:     0   same*: 0/0   advantage 0.000
 decode: ok, match: yes
 after tampering: rejected (bottom)
+20 trials + 3 edge cases x 3 codes (67 right halves compared): ALL MATCH
 make clean
 make[1]: Entering directory '/tmp/a'
 rm -f src/primitives.o src/pi_ro.o src/pi_ae.o src/pi_g.o libnmc.a nmc_test nmc_attack nmc_bench nmc_kat nmc_fuzz example kat.log

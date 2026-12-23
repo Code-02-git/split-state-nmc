@@ -1,7 +1,7 @@
 """Runs (1) correctness tests, (2) the cross-check tampering attack, (3) a battery of
 simple split-state tampering functions, (4) encode/decode timing.
-Writes results to results/*.json and prints a summary.  Usage:
-    python3 -I experiments.py <outdir> [N_attack]
+Writes <outdir>/results.json and prints a summary.  Usage:
+    python3 experiments.py <outdir> [N_attack]      (the paper uses N_attack = 5000)
 """
 import json
 import os
@@ -39,8 +39,16 @@ def classify(out, m, mstar):
     return "other"
 
 
+def cpu_name():
+    try:   # Linux on x86; other systems have no "model name" line or no /proc
+        with open("/proc/cpuinfo") as f:
+            return next(l.split(":", 1)[1].strip() for l in f if l.startswith("model name"))
+    except (OSError, StopIteration):
+        return platform.processor() or platform.machine()
+
+
 results = {"platform": platform.platform(), "python": platform.python_version(),
-           "cpu": open("/proc/cpuinfo").read().split("model name")[1].split("\n")[0].strip(": \t"),
+           "cpu": cpu_name(),
            "N_attack": N, "mlen_bytes": MLEN}
 
 # ---------------- (1) correctness ----------------

@@ -44,7 +44,7 @@ void nmc_aes(int ctr, int enc, const uint8_t key[16], const uint8_t iv[16],
     if (!x || !EVP_CipherInit_ex(x, ctr ? EVP_aes_128_ctr() : EVP_aes_128_cfb128(), NULL, key, iv,
                                  ctr ? 1 : enc))
         nmc_die("aes init");
-    EVP_CIPHER_CTX_set_padding(x, 0);
+    if (!EVP_CIPHER_CTX_set_padding(x, 0)) nmc_die("aes");
     if ((n && !EVP_CipherUpdate(x, out, &l1, in, (int)n)) || !EVP_CipherFinal_ex(x, out + l1, &l2) ||
         (size_t)(l1 + l2) != n)
         nmc_die("aes");
@@ -61,8 +61,8 @@ void nmc_cascade(const uint8_t key[16], const uint8_t *msg, size_t n, uint8_t ta
         size_t r = n - i < 16 ? n - i : 16;
         memset(blk, 0, 16);
         memcpy(blk, msg + i, r);
-        if (!EVP_EncryptInit_ex(x, EVP_aes_128_ecb(), NULL, k, NULL)) nmc_die("cascade");
-        EVP_CIPHER_CTX_set_padding(x, 0);
+        if (!EVP_EncryptInit_ex(x, EVP_aes_128_ecb(), NULL, k, NULL) || !EVP_CIPHER_CTX_set_padding(x, 0))
+            nmc_die("cascade");
         if (!EVP_EncryptUpdate(x, k, &l, blk, 16) || l != 16) nmc_die("cascade");
     }
     EVP_CIPHER_CTX_free(x);

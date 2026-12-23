@@ -103,7 +103,7 @@ python3 python/kat_crosscheck.py ./nmc_kat 60   # C vs Python, byte for byte
 ## 5. Reproducing the paper's experiments
 
 ```sh
-python3 python/experiments.py out.json [N]     # attack, generic tampering, Python timings (N trials, default 2000)
+python3 python/experiments.py out 5000         # attack, generic tampering, Python timings; writes out/results.json
 python3 python/entropy_attack.py ent.json      # lower-bound experiment: advantage ~ 2^-s
 gcc -O2 -o /tmp/nmc legacy/nmc_singlefile.c -lcrypto
 /tmp/nmc test; /tmp/nmc attack 5000; /tmp/nmc bench   # C numbers reported in the paper

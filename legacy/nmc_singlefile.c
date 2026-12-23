@@ -1,6 +1,6 @@
 /*
- * nmc.c -- C reference implementation of the split-state codes of
- * "Revisiting AE-based split-state non-malleable codes" (Section 9).
+ * nmc_singlefile.c -- single-file C reference implementation of the split-state codes of
+ * "Revisiting AE-based split-state non-malleable codes" (Section 8).
  *
  *   PI_RO : L = k (32 B), R = sigma (16 B) || c (N B) || t (16 B)
  *   PI_AE : L = k (65 B) || rho (16 B), R = sigma || e || t || h (32 B)
@@ -9,7 +9,7 @@
  * Primitives (OpenSSL 3 EVP): SHA-256, SHAKE-256, AES-128 (CTR, CFB128, ECB).
  * Tags are compared with CRYPTO_memcmp (constant time).
  *
- * Build:  gcc -O2 -Wall -o nmc nmc.c -lcrypto
+ * Build:  gcc -O2 -Wall -o nmc nmc_singlefile.c -lcrypto
  * Usage:  ./nmc test            round-trip and tamper tests
  *         ./nmc attack N        attack of Prop. 1 against PI_G, PI_AE, PI_RO
  *         ./nmc bench           timing for 16 B .. 64 KiB
@@ -170,6 +170,7 @@ static int ae_dec(const uint8_t *L, size_t Ll, const uint8_t *R, size_t Rl, size
 #define G_L (TAU_B + G_K0)
 static size_t g_rlen(size_t N) { return N + TAU_B + TAU_B; }
 static void g_right(const uint8_t *L, const uint8_t *m, size_t N, uint8_t *R) {
+    if (N == 0) die("PI_G needs a non-empty message");   /* the cascade on an empty c outputs its key */
     const uint8_t *r = L, *k0 = L + TAU_B;
     uint8_t *prg = xmalloc(N + 16), *x = xmalloc(N), h[32];
     shake_lbl("PRG", k0, G_K0, NULL, 0, prg, N + 16);           /* (r1, k) */
@@ -183,7 +184,7 @@ static void g_right(const uint8_t *L, const uint8_t *m, size_t N, uint8_t *R) {
 }
 static void g_enc(const uint8_t *m, size_t N, uint8_t *L, uint8_t *R) { rnd(L, G_L); g_right(L, m, N, R); }
 static int g_dec(const uint8_t *L, size_t Ll, const uint8_t *R, size_t Rl, size_t N, uint8_t *m) {
-    if (Ll != G_L || Rl != g_rlen(N)) return 0;
+    if (N == 0 || Ll != G_L || Rl != g_rlen(N)) return 0;
     const uint8_t *r = L, *k0 = L + TAU_B, *c = R, *tag = R + N, *h1 = R + N + TAU_B;
     uint8_t h[32], t[16], *prg = xmalloc(N + 16);
     int ok = 0;

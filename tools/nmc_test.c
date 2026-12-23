@@ -15,9 +15,11 @@ int main(void) {
             size_t n = sizes[i], Rl;
             if (n == 0 && S == &NMC_PI_G) continue;   /* PI_G is defined for n >= 1 only */
             Rl = S->right_len(n);
-            uint8_t *m = nmc_xmalloc(n), *m2 = nmc_xmalloc(n), *L = nmc_xmalloc(S->left_len), *R = nmc_xmalloc(Rl);
+            uint8_t *m = nmc_xmalloc(n), *m2 = nmc_xmalloc(n), *L = nmc_xmalloc(S->left_len + 1), *R = nmc_xmalloc(Rl + 1);
             nmc_rand(m, n);
+            L[S->left_len] = R[Rl] = 0;   /* one extra byte for the over-long length test */
             S->enc(m, n, L, R);
+            S->psi(L, m, n, R);   /* a right half re-encoded under the same L must decode as well */
             if (!S->dec(L, S->left_len, R, Rl, n, m2) || memcmp(m, m2, n)) { fails++; printf("FAIL round-trip n=%zu\n", n); }
             for (size_t p = 0; p < Rl; p++) {            /* every byte of R */
                 R[p] ^= 1;
@@ -29,7 +31,8 @@ int main(void) {
                 if (S->dec(L, S->left_len, R, Rl, n, m2)) { fails++; printf("FAIL flip L[%zu] n=%zu\n", p, n); }
                 L[p] ^= 0x80;
             }
-            if ((Rl && S->dec(L, S->left_len, R, Rl - 1, n, m2)) || S->dec(L, S->left_len - 1, R, Rl, n, m2)) {
+            if (S->dec(L, S->left_len, R, Rl - 1, n, m2) || S->dec(L, S->left_len - 1, R, Rl, n, m2) ||
+                S->dec(L, S->left_len, R, Rl + 1, n, m2) || S->dec(L, S->left_len + 1, R, Rl, n, m2)) {
                 fails++; printf("FAIL length n=%zu\n", n);
             }
             free(m); free(m2); free(L); free(R);

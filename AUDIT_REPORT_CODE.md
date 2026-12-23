@@ -33,7 +33,7 @@ Pi_RO / Pi_AE 0.0) and the C/Python byte-for-byte agreement are unchanged.
 - **Valgrind** on `nmc_test`, `nmc_fuzz`, `nmc_kat`: 0 errors, no leaks.
 - **Python:** `experiments.py` (2,000 runs) OK; `entropy_attack.py` advantages
   1.0 / 0.251 / 0.063 / 0.015 / 0.004 for s = 0/2/4/6/8, matching 2^-s.
-- **Spec vs code:** all three schemes match Section 8 / Fig. 1 of the paper
+- **Spec vs code:** all three schemes match Section 8 and Figs. 1-3 of the paper
   (domain labels, codeword layouts, CTR IV = sigma, cascade MAC, length checks,
   constant-time comparisons, key wiping).
 - **Anonymity:** no names, e-mails, usernames or home paths in sources,
@@ -66,3 +66,16 @@ re-run reproduces the paper's figures (attack advantage 1.0 / 0.0 / 0.0;
 Pi_RO 6.4x faster than Pi_G in Python at 4 KiB and 64 KiB).
 
 Outputs: `results/check_output.txt`, `results/sanitizers_output.txt`.
+
+## Third pass (2026-12-23)
+
+| # | Severity | Finding | Fix |
+|---|----------|---------|-----|
+| 16 | Medium | `legacy/nmc_singlefile.c` still had finding 1: for an empty message, Pi_G printed a right half whose tag is the AE key. The library was already guarded. | Pi_G rejects empty messages in `g_right` and `g_dec`. |
+| 17 | Medium | The wrong-length part of `nmc_fuzz` used random codewords, which the tag rejects anyway, so it could not notice a missing length check. | It now cuts or extends honest codewords. |
+| 18 | Low | `nmc_test` tried halves one byte short, but not one byte long. | Both are tested, and a right half rebuilt under the same left half must decode. |
+| 19 | Low | `python/experiments.py` crashed on systems without `model name` in `/proc/cpuinfo` (macOS, ARM). | Falls back to `platform`. |
+| 20 | Info | Return value of `EVP_CIPHER_CTX_set_padding` was not checked. | Checked. |
+| 21 | Info | README passed a file name where `experiments.py` expects a directory; tools were not rebuilt after a header change; `make asan` skipped the C-vs-Python cross-check. | Corrected. |
+
+No codeword changes, and no figure in the paper changes.

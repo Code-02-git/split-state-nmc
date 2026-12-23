@@ -1,14 +1,14 @@
 """Reference implementations of the three split-state codes studied in the paper.
 
   * ConfNMC  -- the InsCrypt 2023 construction, implemented as literally as the
-                conference text allows (Sec. 3.2 of the conference version).
+                published text allows (Sec. 3.2 of that paper).
                 Only the extractor call inside Dec is dropped, because an
                 extractor is a proof artefact and cannot be run by a decoder.
-  * RepNMC   -- the repaired standard-model construction (Pi_AE of the journal
-                version): fresh encryption randomness on the RIGHT half,
+  * RepNMC   -- the repaired standard-model construction (Pi_AE of the
+                paper): fresh encryption randomness on the RIGHT half,
                 independent encryption / MAC keys, no extractor in Dec.
-  * RomNMC   -- the short random-oracle construction (Pi_RO of the journal
-                version): L = k, R = (sigma, m xor G(k,sigma), H(k,sigma,c)).
+  * RomNMC   -- the short random-oracle construction (Pi_RO of the
+                paper): L = k, R = (sigma, m xor G(k,sigma), H(k,sigma,c)).
 
 Stand-ins: SHA-256 / SHAKE-256 replace the abstract (extractable / random-oracle)
 hash functions; AES-128 replaces the PRF F_k.  These are engineering stand-ins
@@ -44,7 +44,7 @@ def shake(label: bytes, data: bytes, n: int) -> bytes:
 
 
 def cascade_mac(key: bytes, msg: bytes) -> bytes:
-    """Key-chaining ('cascade') MAC of the conference paper, Fig. 2:
+    """Key-chaining ('cascade') MAC of Ghosal et al. (Inscrypt 2023), Fig. 2:
     sk_1 = F_k(c_1), sk_i = F_{sk_{i-1}}(c_i), tag = F_{sk_{n-1}}(c_n).
     Only secure for fixed-length inputs; all our codes use fixed |m|."""
     if len(msg) % B:
@@ -74,7 +74,7 @@ BOT = None  # decoding failure symbol
 
 
 # --------------------------------------------------------------------------
-# 1. Conference construction (InsCrypt 2023), Sec. 3.2
+# 1. Construction of Ghosal et al. (Inscrypt 2023), Sec. 3.2
 # --------------------------------------------------------------------------
 class ConfNMC:
     name = "Conf (InsCrypt'23)"
@@ -99,7 +99,7 @@ class ConfNMC:
 
     def right_from_left(self, left, m):
         """Right half is a DETERMINISTIC function of (left, m): the root cause
-        of the attack in Sec. 4 of the journal version."""
+        of the attack in Sec. 4 of the paper."""
         r, sk = left[: self.R], left[self.R:]
         r1, k = self.prg(sk)
         c = cfb_enc(k, r, bytes(a ^ b for a, b in zip(m, r1)))   # IV = r
