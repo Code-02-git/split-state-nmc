@@ -166,7 +166,7 @@ MIT, see `LICENSE`.
 
 ## Lower-bound checks (python/lower_bound/)
 
-Scripts for the general randomness and length lower bound (Theorems 1 and 2 of the paper):
+These scripts are for the general randomness and length lower bound (Theorems 1 and 2 of the paper):
 - `toy.py SEED TRIALS`: exact check of Attacks A and B and of Theorem 1 on random toy left-first codes.
 - `toy2.py SEED TRIALS`: exact check of the left-entropy and collision-probability lemmas (Appendix A).
 - `ro_mc.py SEED TRIALS`: Attack A with a GF(2)-affine hash against a toy Pi_RO, for s = 0..6.
