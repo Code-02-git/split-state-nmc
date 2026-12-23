@@ -1,4 +1,4 @@
-# Split-state non-malleable codes: reference implementation
+# Split-state non-malleable codes: A reference implementation
 
 Code accompanying the paper *"Revisiting AE-Based Split-State Non-Malleable Codes"*.
 It implements three split-state codes in C (OpenSSL) and Python, and reproduces every 
